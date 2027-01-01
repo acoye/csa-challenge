@@ -135,6 +135,27 @@ Build: ```cargo build --release```
 
 Run the test with ```ruby test.rb ./target/release/csa_rs```
 
+## OpenCL implementation
+
+The Rust host uploads the timetable once. For each query, the GPU checks
+all connections in parallel, one work-item per connection. Each round
+uses the previous round's arrivals to catch onward trains. Later rounds
+skip connections that can no longer improve the route.
+
+The original idea was to run a dedicated routing server so requests from
+many clients could reuse one timetable in GPU memory. `bench.rb` already
+reuses the loaded timetable, but it sends one request at a time, so it
+doesn't measure throughput with concurrent clients.
+
+With Rust 1.89+ and an OpenCL 1.2 GPU, run from the repository root.
+
+```sh
+cargo build --release --manifest-path opencl/Cargo.toml
+ruby test.rb ./opencl/target/release/csa_opencl
+cargo test --manifest-path opencl/Cargo.toml
+ruby bench.rb ./opencl/target/release/csa_opencl
+```
+
 ## Challenge
 
 Try to write:
