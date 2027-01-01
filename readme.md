@@ -142,6 +142,11 @@ all connections in parallel, one work-item per connection. Each round
 uses the previous round's arrivals to catch onward trains. Later rounds
 skip connections that can no longer improve the route.
 
+The original idea was to run a dedicated routing server so requests from
+many clients could reuse one timetable in GPU memory. `bench.rb` already
+reuses the loaded timetable, but it sends one request at a time, so it
+doesn't measure throughput with concurrent clients.
+
 With Rust 1.89+ and an OpenCL 1.2 GPU, run from the repository root.
 
 ```sh
