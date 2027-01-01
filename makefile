@@ -4,6 +4,12 @@ csa_hs: csa.hs makefile
 csa_cpp: csa.cc
 	g++ $(CPPFLAGS) --std=c++11 -O3 -o csa_cpp csa.cc
 
+NVCC ?= nvcc
+CUDA_ARCH ?= native
+
+csa_cuda: csa.cu
+	$(NVCC) -std=c++17 -O3 -arch=$(CUDA_ARCH) -o $@ $<
+
 csa_go: csa.go
 	go build -o csa_go csa.go
 
