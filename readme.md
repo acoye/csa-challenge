@@ -116,6 +116,11 @@ cooperative kernel keeps running across transfers. After each round the
 threads synchronize and use the updated arrivals to catch onward trains.
 The timetable stays on the GPU between requests.
 
+The original idea was to run a dedicated routing server so requests from
+many clients could reuse one timetable in GPU memory. `bench.rb` already
+reuses the loaded timetable, but it sends one request at a time, so it
+doesn't measure throughput with concurrent clients.
+
 Use the CUDA Toolkit, a C++17 host compiler and an NVIDIA GPU that supports
 cooperative launch. The timetable must fit in device memory.
 
