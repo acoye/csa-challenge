@@ -109,6 +109,25 @@ It can be compiled with ```g++ $CPPFLAGS --std=c++11 -O3 -o csa_cpp csa.cc```
 
 Run the test with ```ruby test.rb ./csa_cpp```
 
+## CUDA implementation
+
+The GPU scans all connections in parallel for a single request. One
+cooperative kernel keeps running across transfers. After each round the
+threads synchronize and use the updated arrivals to catch onward trains.
+The timetable stays on the GPU between requests.
+
+Use the CUDA Toolkit, a C++17 host compiler and an NVIDIA GPU that supports
+cooperative launch. The timetable must fit in device memory.
+
+```sh
+make csa_cuda
+ruby test.rb ./csa_cuda
+ruby bench.rb ./csa_cuda
+```
+
+The build targets the local GPU by default. To build for an RTX 4090
+on another machine, run `make csa_cuda CUDA_ARCH=sm_89`.
+
 ## Haskell implementation
 
 Debian packages:
